@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Buscador de Cupons</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 0 10px; background: #f4f4f9; }
+        h1 { text-align: center; color: #333; }
+        .filtros { display: flex; gap: 10px; margin-bottom: 20px; }
+        select { flex: 1; padding: 10px; border-radius: 6px; border: 1px solid #ccc; }
+        .card { background: white; padding: 15px; margin-bottom: 12px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .loja { font-weight: bold; color: #007bff; }
+        .codigo { background: #eee; padding: 5px 10px; font-family: monospace; font-weight: bold; display: inline-block; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Buscador de Cupons</h1>
+    
+    <div class="filtros">
+        <select id="filtroLoja" onchange="filtrar()">
+            <option value="todas">Todas as Lojas</option>
+            <option value="Mercado Livre">Mercado Livre</option>
+            <option value="Amazon">Amazon</option>
+        </select>
+    </div>
+
+    <div id="listaCupons">Carregando cupons...</div>
+
+    <script>
+        let cupons = [];
+
+        async function carregarCupons() {
+            try {
+                const res = await fetch('cupons.json');
+                if (res.ok) {
+                    cupons = await res.json();
+                    filtrar();
+                } else {
+                    document.getElementById('listaCupons').innerText = 'Nenhum cupom encontrado ainda. Execute o robô Python.';
+                }
+            } catch (e) {
+                document.getElementById('listaCupons').innerText = 'Aguardando o arquivo cupons.json ser gerado.';
+            }
+        }
+
+        function filtrar() {
+            const loja = document.getElementById('filtroLoja').value;
+            const container = document.getElementById('listaCupons');
+            container.innerHTML = '';
+
+            const filtrados = cupons.filter(c => loja === 'todas' || c.loja === loja);
+
+            if (filtrados.length === 0) {
+                container.innerHTML = '<p>Nenhum cupom disponível no momento.</p>';
+                return;
+            }
+
+            filtrados.forEach(c => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="loja">${c.loja}</div>
+                    <h3>${c.desconto} - ${c.descricao}</h3>
+                    <div class="codigo">${c.codigo}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', carregarCupons);
+    </script>
+</body>
+</html>
