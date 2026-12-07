@@ -1,1 +1,26 @@
-[]
+[
+    {
+        "loja": "Mercado Livre",
+        "codigo": "MELI15",
+        "descricao": "15% de desconto em Seleção de Eletrônicos",
+        "desconto": "15% OFF"
+    },
+    {
+        "loja": "Mercado Livre",
+        "codigo": "FRETEGRATIS",
+        "descricao": "Frete grátis em compras acima de R$ 79",
+        "desconto": "Frete Grátis"
+    },
+    {
+        "loja": "Amazon",
+        "codigo": "AMAZON20",
+        "descricao": "R$ 20 de desconto na primeira compra no App",
+        "desconto": "R$ 20 OFF"
+    },
+    {
+        "loja": "Amazon",
+        "codigo": "LIVROS10",
+        "descricao": "10% de desconto em livros selecionados",
+        "desconto": "10% OFF"
+    }
+]
